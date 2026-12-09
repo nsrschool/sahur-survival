@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131e">
+<title>SAHUR SURVIVAL — วิ่งหนีซาฮูร์ | ครูพร้อมสอน</title>
+<style>
+:root{color-scheme:dark;--bg:#10131e;--panel:#181d2c;--line:#30374a;--text:#f4f5fa;--muted:#b6bed1;--lime:#d8ff6b;--cyan:#79e6df;--red:#ffa894}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 18% 0%,#242b40 0,transparent 43%),var(--bg);color:var(--text);font-family:"Leelawadee UI",Tahoma,system-ui,sans-serif;line-height:1.5}
+button,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+button:disabled{cursor:default}
+.shell{max-width:1290px;margin:auto;padding:0 28px}
+header{display:flex;align-items:center;justify-content:space-between;min-height:81px;border-bottom:1px solid var(--line);gap:12px}
+.brand{display:flex;gap:12px;align-items:center;font-weight:750}
+.mark{display:grid;place-items:center;width:37px;height:37px;border-radius:11px;background:var(--lime);color:#1b251b;font-size:20px}
+.subject{font-size:.83rem;color:var(--muted);text-align:right}
+main{padding:28px 0 35px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 318px;gap:20px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px}
+.play{overflow:hidden}
+.toolbar{display:flex;justify-content:space-between;align-items:center;min-height:60px;padding:9px 14px;gap:9px;flex-wrap:wrap}
+.stats,.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{background:#252b3c;border-radius:8px;padding:4px 9px;color:var(--muted);font-size:.84rem;white-space:nowrap}
+.pill strong{color:var(--text);margin-left:4px}
+#hearts{color:#ffae9c;letter-spacing:.12em}
+#clock[data-urgent="true"]{color:var(--red)}
+.subtle{background:#232939;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:6px 10px;font-size:.84rem}
+.subtle:hover,.stage:hover{background:#333d52}
+.scene{background:#17162a;position:relative;isolation:isolate;min-height:440px;display:grid;align-items:center}
+#world{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-2}
+.scene.menu::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#10121deb 0%,#10121da8 37%,transparent 75%);pointer-events:none}
+.intro{padding:35px 6%;max-width:540px}
+h1,h2,p{margin:0}
+h1{font:900 clamp(2.8rem,6.7vw,6rem)/.85 Impact,"Arial Black",system-ui,sans-serif;letter-spacing:-.028em;color:#fff4db}
+h1 span{color:var(--lime);display:block}
+.intro h2{font-size:clamp(1.22rem,2.4vw,2rem);margin:15px 0 6px}
+.intro p{color:#d8deea;max-width:320px;font-size:.95rem;margin-bottom:20px}
+.primary{background:var(--lime);color:#141e15;font-weight:800;border:1px solid var(--lime);padding:10px 19px;border-radius:11px}
+.primary:hover{background:#e7ff9f}
+.scene-overlay{padding:12px;min-height:440px;background:#10121bd4;display:grid;place-items:center}
+[hidden]{display:none!important}
+.card{width:min(100%,620px);border:1px solid #49546d;border-radius:17px;background:#1a2030;padding:clamp(14px,3vw,24px);box-shadow:0 14px 45px #0006}
+.card h2{font-size:clamp(1.13rem,2.2vw,1.65rem);margin:6px 0 10px;line-height:1.38}
+.kicker{color:var(--cyan);font-size:.83rem;font-weight:700}
+#diagram{width:100%;height:140px;display:block;margin:4px 0 10px;background:#111726;border-radius:11px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.answer{text-align:left;padding:9px 10px;border:1px solid #404b64;border-radius:9px;background:#272f45;color:var(--text);min-height:44px}
+.answer b{display:inline-grid;place-items:center;border-radius:5px;background:#141b2a;min-width:22px;margin-right:6px;font-size:.78rem}
+.answer:hover:not(:disabled){border-color:var(--cyan)}
+.answer.right{border-color:var(--lime);background:#33432d}
+.answer.wrong{border-color:var(--red);background:#533439}
+#feedback{margin:10px 0 11px;color:#eff3f9;font-size:.92rem}
+.action-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#resultText{white-space:pre-line;color:var(--muted)}
+.toast{position:absolute;top:16px;left:50%;transform:translateX(-50%);max-width:95%;width:max-content;background:#101726e8;color:var(--lime);border:1px solid #536342;border-radius:9px;padding:5px 12px;pointer-events:none;text-align:center}
+.controls{min-height:67px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.controls p{color:var(--muted);font-size:.87rem}
+kbd{background:#293044;border:1px solid #454f64;border-radius:5px;color:#fff;padding:2px 5px;font:inherit}
+#jump{touch-action:manipulation;min-height:44px;white-space:nowrap}
+#jump:disabled{opacity:.55}
+.side{padding:16px}
+.side h2{font-size:1.2rem}
+.side p{font-size:.86rem;color:var(--muted);margin:2px 0 13px}
+.stages{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:16px}
+.stage{display:flex;align-items:center;gap:6px;text-align:left;min-height:52px;padding:6px 7px;background:#22283a;color:var(--text);border:1px solid var(--line);border-radius:9px;font-size:.79rem;line-height:1.25}
+.stage[aria-pressed="true"]{border-color:var(--lime);background:#303c30}
+.stage b{font-size:.88rem;color:var(--lime);min-width:20px}
+.stage em{display:block;color:var(--cyan);font-style:normal;font-size:.7rem;margin-top:3px}
+.setting{padding-top:12px;border-top:1px solid var(--line)}
+.setting label{display:block;margin-bottom:5px;font-size:.84rem;font-weight:700}
+select{width:100%;background:#22283a;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:7px 8px}
+.details{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.details button{flex:1}
+dialog{max-width:min(92vw,470px);background:#202638;color:var(--text);border:1px solid #53617b;border-radius:15px;padding:22px}
+dialog::backdrop{background:#070b13d9}
+dialog h2{margin-bottom:9px}
+dialog ul{padding-left:21px}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr) 265px}.shell{padding:0 16px}}
+@media(max-width:740px){.layout{grid-template-columns:1fr}.shell{padding:0 12px}header{min-height:60px}main{padding-top:14px}.scene,.scene-overlay{min-height:350px}.intro{padding-left:20px}.scene.menu::after{background:linear-gradient(90deg,#10121ded,#10121da2 50%,#10121d14 95%)}.side{padding:13px}.controls p{font-size:.78rem}}
+@media(max-width:380px){.toolbar,.controls{padding-inline:8px}.scene-overlay{padding:7px}.pill{padding-inline:5px}.answer{padding-inline:6px}.answer b{margin-right:3px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><div class="brand"><span class="mark" aria-hidden="true">▲</span> ครูพร้อมสอน</div><div class="subject">คณิตศาสตร์ ป.6 / รูปสามเหลี่ยม</div></header>
+<main class="layout">
+<section class="panel play" aria-label="สนามวิ่งหนีซาฮูร์">
+<div class="toolbar">
+<div class="stats"><span class="pill">ด่าน <strong id="levelStat">01</strong></span><span class="pill">ประตู <strong id="gateStat">0/5</strong></span><span class="pill">หัวใจ <strong id="hearts" aria-label="3 ดวง">♥♥♥</strong></span><span class="pill">เวลา <strong id="clock">45 วิ</strong></span></div>
+<div class="tools"><button class="subtle" id="pause" hidden>พัก</button><button class="subtle" id="sound" aria-pressed="false">เสียง ปิด</button></div>
+</div>
+<div class="scene menu" id="scene">
+<canvas id="world" aria-hidden="true"></canvas>
+<div class="intro" id="intro"><h1>SAHUR <span>SURVIVAL</span></h1><h2>วิ่งหนีซาฮูร์</h2><p>กระโดดข้ามสิ่งกีดขวาง แล้วใช้ความรู้เรื่องรูปสามเหลี่ยมเปิดประตูทั้ง 5 ก่อนซาฮูร์จะตามทัน</p><button id="start" class="primary">เริ่มด่าน 01 →</button></div>
+<div id="overlay" class="scene-overlay" hidden>
+<section class="card" id="quiz" hidden aria-labelledby="question">
+<div id="quizLabel" class="kicker"></div><h2 id="question" tabindex="-1"></h2><canvas id="diagram" role="img" hidden></canvas><div class="answers" id="answers"></div>
+<p id="feedback" role="status" hidden></p><button class="primary" id="next" hidden>วิ่งต่อ →</button>
+</section>
+<section class="card" id="summary" hidden aria-labelledby="resultTitle">
+<div id="resultLabel" class="kicker"></div><h2 id="resultTitle" tabindex="-1"></h2><p id="resultText"></p>
+<div class="action-row"><button class="primary" id="resultMain"></button><button class="subtle" id="retry">เล่นด่านนี้ใหม่</button><button class="subtle" id="levelMenu">เลือกด่าน</button></div>
+</section>
+</div>
+<div id="toast" class="toast" role="status" hidden></div>
+</div>
+<div class="controls"><p>วิ่งอัตโนมัติ · <kbd>Space</kbd> / <kbd>↑</kbd> กระโดด · <kbd>1</kbd>–<kbd>4</kbd> ตอบ</p><button class="subtle" id="jump" disabled>↑ กระโดด</button></div>
+</section>
+<aside class="panel side">
+<h2 id="stageHeading" tabindex="-1">เลือกด่าน</h2><p>10 ด่าน · ด่านละ 5 คำถาม</p>
+<div class="stages" id="stages"></div>
+<div class="setting"><label for="mode">เวลาต่อคำถาม</label><select id="mode"><option value="45">45 วินาที</option><option value="25">25 วินาที</option><option value="0">ฝึกซ้อม · ไม่จับเวลา</option></select></div>
+<div class="details"><button class="subtle" id="rules">วิธีเล่น</button></div>
+</aside>
+</main>
+</div>
+<dialog id="help"><h2>วิธีวิ่งหนีซาฮูร์</h2><ul>
+<li>ตัวละครวิ่งเอง กด Space, ลูกศรขึ้น หรือปุ่มกระโดดเพื่อข้ามลัง สิ่งกีดขวางทำให้เสียหัวใจ 1 ดวง</li>
+<li>ถึงประตูแล้วเลือกคำตอบ หรือกดเลข 1–4 ตอบผิดหรือหมดเวลาเสียหัวใจ 1 ดวง เกมจะแสดงเฉลยทุกข้อ</li>
+<li>เริ่มด้วย 3 หัวใจ ผ่านด่านเมื่อวิ่งพ้นประตูทั้ง 5 โดยยังมีหัวใจเหลือ</li>
+<li>เลือกด่านไหนก่อนก็ได้ และเปลี่ยนเวลาต่อคำถามก่อนเริ่มด่านได้</li>
+</ul><form method="dialog"><button class="primary">เข้าใจแล้ว</button></form></dialog>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const number = n => String(n).padStart(2,"0");
+const same = (label, options, correct, explain, diagram) => ({label,options,correct,explain,diagram});
+function numeric(label, correct, alternatives, unit, explain, diagram) {
+  const values = [...new Set([correct,...alternatives])];
+  for(let at = 1; values.length < 4; at++) {
+    if (!values.includes(correct + at)) values.push(correct + at);
+  }
+  const options = values.slice(0,4).map(value => unit ? value + " " + unit : String(value));
+  return same(label,options,options[0],explain,diagram);
+}
+const names = ["ชนิดตามด้าน","ชนิดตามมุม","ฐานและความสูง","มุมภายใน","เส้นรอบรูป","หาพื้นที่","หาฐาน","หาความสูง","โจทย์ปัญหา","ด่านรวมทักษะ"];
+const sides = [[6,6,6],[5,5,8],[4,6,7],[8,5,8],[6,7,9]].map(edges => {
+  const different = new Set(edges).size;
+  const options = ["สามเหลี่ยมด้านเท่า","สามเหลี่ยมหน้าจั่ว","สามเหลี่ยมด้านไม่เท่า","จำแนกไม่ได้"];
+  const explain = ["ด้านทั้งสามยาวเท่ากัน","มีด้านยาวเท่ากันเพียง 2 ด้าน","ด้านทั้งสามยาวต่างกัน"][different-1];
+  return same("สามเหลี่ยมที่มีด้านยาว " + edges.join(", ") + " ซม. จัดเป็นชนิดใดตามความยาวด้าน?",options,options[different-1],explain);
+});
+const angles = [[60,60,60],[40,50,90],[30,35,115],[45,45,90],[55,60,65]].map((values,i) => {
+  const options = ["สามเหลี่ยมมุมแหลม","สามเหลี่ยมมุมฉาก","สามเหลี่ยมมุมป้าน","จำแนกไม่ได้"];
+  const largest = Math.max(...values);
+  const type = largest < 90 ? 0 : largest === 90 ? 1 : 2;
+  const explain = ["มุมทุกมุมเล็กกว่า 90°","มีมุมหนึ่งเท่ากับ 90°","มีมุมหนึ่งมากกว่า 90°"][type];
+  return same("มุมภายในวัดได้ " + values.map(n => n+"°").join(", ") + " เป็นสามเหลี่ยมชนิดใดตามขนาดมุม?",options,options[type],explain);
+});
+const parts = [
+  same("เมื่อกำหนดให้ BC เป็นฐาน ส่วนของเส้นตรงใดคือความสูง?",["AD","AB","AC","BC"],"AD","AD ลากจากจุดยอด A และตั้งฉากกับแนวฐาน BC",{type:"inside"}),
+  same("เมื่อ AD คือความสูง ฐานที่สอดคล้องกับ AD คือเส้นใด?",["BC","AB","AC","BD"],"BC","AD ตั้งฉากกับแนวด้าน BC ดังนั้น BC คือฐานที่สอดคล้องกัน",{type:"inside"}),
+  same("เมื่อ BC เป็นฐาน ความสูงของสามเหลี่ยมมุมฉากนี้คือเส้นใด?",["AB","AC","BC","ไม่มีความสูง"],"AB","AB ตั้งฉากกับ BC ที่จุด B จึงใช้ AB เป็นความสูงได้",{type:"right"}),
+  same("เมื่อ BC เป็นฐานของสามเหลี่ยมมุมป้านนี้ เส้นใดเป็นความสูง?",["AD","AB","AC","BD"],"AD","AD ตั้งฉากกับส่วนต่อของแนวฐาน BC ความสูงจึงอยู่ภายนอกสามเหลี่ยมได้",{type:"outside"}),
+  same("เส้นความสูงทำมุมกี่องศากับแนวฐาน?",["45°","60°","90°","120°"],"90°","เส้นความสูงตั้งฉากกับแนวฐาน จึงทำมุม 90°",{type:"inside"})
+];
+function missing(a,b) {
+  const value = 180-a-b;
+  return numeric("มุมสองมุมของสามเหลี่ยมมีขนาด "+a+"° และ "+b+"° มุมที่เหลือมีขนาดเท่าไร?",value,[value+10,value-10,a+b],"องศา","มุมภายในรวมกัน 180° ดังนั้น 180 − "+a+" − "+b+" = "+value+"°");
+}
+function perimeter(a,b,c) {
+  return numeric("สามเหลี่ยมมีด้านยาว "+a+", "+b+" และ "+c+" ซม. ความยาวรอบรูปเท่าไร?",a+b+c,[a+b,b+c,a+b+c+3],"ซม.","บวกความยาวทั้งสามด้าน "+a+" + "+b+" + "+c+" = "+(a+b+c)+" ซม.");
+}
+function area(base,height,scenario="") {
+  const value = base*height/2;
+  const unit = scenario ? "ม." : "ซม.";
+  return numeric((scenario || "รูปสามเหลี่ยม")+"มีฐาน "+base+" "+unit+" และสูง "+height+" "+unit+" มีพื้นที่เท่าไร?",value,[base*height,base+height,value+base],"ตร."+unit,"พื้นที่ = ½ × ฐาน × สูง = ½ × "+base+" × "+height+" = "+value+" ตร."+unit,scenario ? undefined : {type:"measure",base,height});
+}
+function inverse(base,height,findBase) {
+  const areaValue = base*height/2;
+  const known = findBase ? height : base;
+  const value = findBase ? base : height;
+  const label = findBase ? "ฐานยาว" : "สูง";
+  return numeric("รูปสามเหลี่ยมมีพื้นที่ "+areaValue+" ตร.ซม. และ"+(findBase ? "สูง " : "ฐานยาว ")+known+" ซม. รูปนี้"+label+"เท่าไร?",value,[value/2,value*2,value+4],"ซม.",label+" = (2 × "+areaValue+") ÷ "+known+" = "+value+" ซม.");
+}
+const word = [
+  area(14,8,"แปลงดอกไม้รูปสามเหลี่ยม"),
+  numeric("ธงสามเหลี่ยมแต่ละผืนมีฐาน 12 ซม. สูง 9 ซม. ธง 3 ผืนใช้ผ้ารวมกี่ตารางเซนติเมตร?",162,[54,108,324],"ตร.ซม.","หนึ่งผืนมีพื้นที่ ½ × 12 × 9 = 54 ตร.ซม. สามผืนใช้ 54 × 3 = 162 ตร.ซม."),
+  numeric("สวนรูปสามเหลี่ยมมีฐาน 20 ม. สูง 12 ม. ค่าปูหญ้าตารางเมตรละ 50 บาท ต้องจ่ายเท่าไร?",6000,[120,12000,1600],"บาท","พื้นที่สวน = ½ × 20 × 12 = 120 ตร.ม. ค่าปูหญ้า = 120 × 50 = 6,000 บาท"),
+  numeric("แปลงรูปสามเหลี่ยมมีพื้นที่ 72 ตร.ม. และสูง 8 ม. ฐานของแปลงยาวเท่าไร?",18,[9,36,64],"ม.","ฐาน = (2 × พื้นที่) ÷ สูง = (2 × 72) ÷ 8 = 18 ม."),
+  numeric("ธง A ฐาน 10 ซม. สูง 12 ซม. ธง B ฐาน 14 ซม. สูง 10 ซม. ธง B มีพื้นที่มากกว่าธง A เท่าไร?",10,[2,20,130],"ตร.ซม.","พื้นที่ของ A = 60 ตร.ซม. และ B = 70 ตร.ซม. ต่างกัน 70 − 60 = 10 ตร.ซม.")
+];
+const bank = [
+  sides,angles,parts,
+  [[35,65],[90,36],[42,48],[115,28],[62,51]].map(values=>missing(...values)),
+  [[5,5,6],[7,8,9],[9,12,15],[11,11,11],[8,13,15]].map(values=>perimeter(...values)),
+  [[8,5],[12,7],[9,6],[15,9],[18,11]].map(values=>area(...values)),
+  [[12,6],[15,8],[9,10],[18,7],[24,11]].map(values=>inverse(...values,true)),
+  [[10,7],[16,9],[12,13],[15,8],[24,11]].map(values=>inverse(...values,false)),
+  word,
+  [missing(38,57),perimeter(13,14,15),area(21,12),inverse(18,15,false),
+   numeric("สนามสี่เหลี่ยมผืนผ้า 18 × 10 ม. มีแปลงรูปสามเหลี่ยมฐาน 12 ม. สูง 8 ม. เหลือพื้นที่สนามนอกแปลงเท่าไร?",132,[48,84,168],"ตร.ม.","สนามมีพื้นที่ 180 ตร.ม. แปลงมีพื้นที่ ½ × 12 × 8 = 48 ตร.ม. เหลือ 180 − 48 = 132 ตร.ม.")]
+];
+
+// Game state and controls
+let stage=0, door=0, hp=3, correctCount=0, timeLimit=45, remaining=45;
+let state="menu", previousState="", answered=false, pendingLoss="", muted=true;
+let distance=0, segment=0, height=0, velocity=0, crates=[], toastUntil=0;
+let current, resultAction, audio, lastFrame=performance.now();
+const gateAt=690;
+const scene=$("scene"), world=$("world"), context=world.getContext("2d");
+const records=(()=>{
+  try { return JSON.parse(localStorage.getItem("kruprom-sahur-survival-v1")) || {}; }
+  catch { return {}; }
+})();
+function saveRecord(){
+  records[stage]=Math.max(correctCount,records[stage] || 0);
+  try { localStorage.setItem("kruprom-sahur-survival-v1",JSON.stringify(records)); }
+  catch { /* เกมเล่นต่อได้เมื่อเบราว์เซอร์ปิดการจัดเก็บ */ }
+}
+function beep(kind){
+  if(muted) return;
+  try {
+    audio ||= new (window.AudioContext || window.webkitAudioContext)();
+    if(audio.state==="suspended") audio.resume().catch(()=>{});
+    const notes={jump:[250,390],good:[440,660,880],hurt:[180,110],gate:[320,480],win:[440,550,660,880]}[kind];
+    notes.forEach((hz,index)=>{
+      const start=audio.currentTime+index*.085;
+      const wave=audio.createOscillator(), gain=audio.createGain();
+      wave.type="triangle"; wave.frequency.value=hz;
+      gain.gain.setValueAtTime(.0001,start); gain.gain.exponentialRampToValueAtTime(.09,start+.012);
+      gain.gain.exponentialRampToValueAtTime(.0001,start+.13);
+      wave.connect(gain).connect(audio.destination); wave.start(start); wave.stop(start+.14);
+    });
+  } catch { /* เสียงเป็นตัวเลือก */ }
+}
+const stageButtons=names.map((name,index)=>{
+  const button=document.createElement("button");
+  button.className="stage";
+  button.innerHTML="<b>"+number(index+1)+"</b><span>"+name+"<em hidden></em></span>";
+  button.addEventListener("click",()=>{stage=index; updateStats(); syncStages(); $("start").focus();});
+  $("stages").append(button);
+  return button;
+});
+function syncStages(){
+  stageButtons.forEach((button,index)=>{
+    button.disabled=state!=="menu";
+    button.setAttribute("aria-pressed",String(index===stage));
+    const record=button.querySelector("em");
+    record.hidden=records[index]===undefined;
+    record.textContent=record.hidden ? "" : "ผ่าน · ถูก "+records[index]+"/5";
+  });
+  $("mode").disabled=state!=="menu";
+  $("start").textContent="เริ่มด่าน "+number(stage+1)+" →";
+}
+function updateStats(){
+  $("levelStat").textContent=number(stage+1);
+  $("gateStat").textContent=door+"/5";
+  $("hearts").textContent="♥".repeat(hp)+"♡".repeat(3-hp);
+  $("hearts").setAttribute("aria-label",hp+" ดวง");
+  $("clock").textContent=timeLimit ? Math.ceil(remaining)+" วิ" : "ไม่จับเวลา";
+  $("clock").dataset.urgent=String(state==="quiz" && !answered && timeLimit>0 && remaining<=10);
+}
+function show(nextState){
+  state=nextState;
+  scene.classList.toggle("menu",state==="menu");
+  $("intro").hidden=state!=="menu";
+  $("quiz").hidden=state!=="quiz";
+  $("summary").hidden=state!=="pause" && state!=="result";
+  $("overlay").hidden=$("quiz").hidden && $("summary").hidden;
+  $("pause").hidden=!["run","quiz","escape","pause"].includes(state);
+  $("pause").textContent=state==="pause" ? "เล่นต่อ" : "พัก";
+  $("jump").disabled=state!=="run";
+  if(state!=="run") $("toast").hidden=true;
+  syncStages(); updateStats();
+}
+function resetSegment(){
+  segment=0; height=0; velocity=0;
+  crates=(stage>=6 ? [250,475] : [260+(door%3)*65]).map(x=>({x,spent:false}));
+  remaining=timeLimit;
+}
+function start(){
+  door=0; hp=3; correctCount=0; distance=0; pendingLoss="";
+  timeLimit=Number($("mode").value);
+  resetSegment();
+  show("run");
+  $("jump").focus({preventScroll:true});
+  toast("กระโดดข้ามลัง แล้วไปให้ถึงประตู");
+}
+function menu(){
+  door=0; hp=3; remaining=timeLimit; pendingLoss="";
+  show("menu");
+  $("stageHeading").focus({preventScroll:true});
+}
+function toast(message){
+  $("toast").textContent=message;
+  $("toast").hidden=false;
+  toastUntil=performance.now()+2200;
+}
+function jump(){
+  if(state==="run" && height<=0){
+    velocity=480; height=1; beep("jump");
+  }
+}
+function shuffled(options){
+  const items=[...options];
+  for(let i=items.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [items[i],items[j]]=[items[j],items[i]];
+  }
+  return items;
+}
+function openDoor(){
+  current=bank[stage][door];
+  remaining=timeLimit; answered=false;
+  $("quizLabel").textContent="ประตู "+(door+1)+"/5 · "+names[stage];
+  $("question").textContent=current.label;
+  $("diagram").hidden=!current.diagram;
+  $("feedback").hidden=true; $("next").hidden=true;
+  $("answers").replaceChildren(...shuffled(current.options).map((option,index)=>{
+    const button=document.createElement("button"), key=document.createElement("b");
+    button.className="answer"; button.dataset.value=option;
+    key.textContent=index+1; key.setAttribute("aria-hidden","true");
+    button.append(key,document.createTextNode(option));
+    button.addEventListener("click",()=>answer(option));
+    return button;
+  }));
+  show("quiz");
+  if(current.diagram) drawDiagram();
+  $("question").focus({preventScroll:true});
+  beep("gate");
+}
+function answer(value){
+  if(state!=="quiz" || answered) return;
+  answered=true;
+  const correct=value===current.correct;
+  if(correct) correctCount++;
+  else hp--;
+  beep(correct ? "good" : "hurt");
+  for(const button of $("answers").children){
+    button.disabled=true;
+    if(button.dataset.value===current.correct) button.classList.add("right");
+    else if(button.dataset.value===value) button.classList.add("wrong");
+  }
+  const prefix=correct ? "ตอบถูก! " : value===null ? "หมดเวลา · เสีย 1 หัวใจ · " : "เสีย 1 หัวใจ · ";
+  $("feedback").textContent=prefix+"เฉลย "+current.correct+" — "+current.explain;
+  $("feedback").hidden=false;
+  if(!hp) pendingLoss=value===null ? "หมดเวลาที่ประตู "+(door+1) : "หัวใจหมดที่ประตู "+(door+1);
+  $("next").textContent=!hp ? "ดูผล" : door===4 ? "วิ่งเข้าเส้นชัย →" : "วิ่งต่อ →";
+  $("next").hidden=false;
+  updateStats();
+}
+function advance(){
+  if(state!=="quiz" || !answered) return;
+  if(pendingLoss){finish(false);return;}
+  door++;
+  resetSegment();
+  if(door===5) {
+    show("escape");
+    $("pause").focus({preventScroll:true});
+  } else {
+    show("run");
+    $("jump").focus({preventScroll:true});
+    toast("ผ่านประตู "+door+"/5");
+  }
+}
+function displaySummary(label,title,message,button,action,allowRetry){
+  $("resultLabel").textContent=label; $("resultTitle").textContent=title;
+  $("resultText").textContent=message; $("resultMain").textContent=button;
+  $("retry").hidden=!allowRetry; resultAction=action;
+  $("resultTitle").focus({preventScroll:true});
+}
+function finish(won){
+  if(won){saveRecord();beep("win");}
+  show("result");
+  const scores="ผ่านประตู "+door+"/5 · ตอบถูก "+correctCount+"/5 · เหลือ "+hp+" หัวใจ";
+  if(won && stage<9){
+    displaySummary("ด่าน "+number(stage+1),"หนีซาฮูร์สำเร็จ!",scores,"ไปด่านถัดไป →",()=>{stage++;start();},true);
+  } else if(won) {
+    displaySummary("ด่าน "+number(stage+1),"รอดจากด่านรวมทักษะ!",scores,"เลือกด่านอื่น",menu,true);
+  } else {
+    displaySummary("ด่าน "+number(stage+1),"ซาฮูร์ตามทันแล้ว!",pendingLoss+"\n"+scores,"ลองอีกครั้ง ↻",start,false);
+  }
+}
+function togglePause(){
+  if(state==="pause"){
+    show(previousState);
+    if(state==="quiz"){
+      if(current.diagram) drawDiagram();
+      (answered ? $("next") : $("question")).focus({preventScroll:true});
+    } else (state==="run" ? $("jump") : $("pause")).focus({preventScroll:true});
+    return;
+  }
+  if(!["run","quiz","escape"].includes(state)) return;
+  previousState=state;
+  show("pause");
+  displaySummary("ด่าน "+number(stage+1),"พักเกม","กลับไปเล่นต่อ หรือกลับไปเลือกด่าน","เล่นต่อ →",togglePause,false);
+}
+$("start").onclick=start;
+$("pause").onclick=togglePause;
+$("next").onclick=advance;
+$("retry").onclick=start;
+$("levelMenu").onclick=menu;
+$("resultMain").onclick=()=>resultAction();
+$("jump").onclick=jump;
+$("mode").onchange=()=>{timeLimit=Number($("mode").value);remaining=timeLimit;updateStats();};
+$("rules").onclick=()=>{
+  if(["run","quiz","escape"].includes(state)) togglePause();
+  $("help").showModal();
+};
+$("sound").onclick=()=>{
+  muted=!muted; $("sound").textContent=muted ? "เสียง ปิด" : "เสียง เปิด";
+  $("sound").setAttribute("aria-pressed",String(!muted));
+  if(!muted) beep("gate");
+};
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden && ["run","quiz","escape"].includes(state)) togglePause();
+});
+document.addEventListener("keydown",event=>{
+  if($("help").open || event.altKey || event.ctrlKey || event.metaKey) return;
+  if(event.code==="Space" && state==="run" && event.target.closest("button") && event.target!==$("jump")) return;
+  if(state==="run" && (event.code==="Space" || event.code==="ArrowUp")){
+    event.preventDefault();
+    if(!event.repeat) jump();
+  }
+  if(event.repeat) return;
+  if(state==="quiz" && !answered && /^[1-4]$/.test(event.key)){
+    event.preventDefault(); $("answers").children[Number(event.key)-1].click();
+  }
+  if(event.key==="Escape" && !event.defaultPrevented) togglePause();
+});
+
+function simulate(dt){
+  if(state==="quiz" && !answered && timeLimit){
+    const previous=Math.ceil(remaining);
+    remaining=Math.max(0,remaining-dt);
+    if(Math.ceil(remaining)!==previous) updateStats();
+    if(!remaining) answer(null);
+  }
+  if(state==="escape"){
+    segment+=dt*200; distance+=dt*200;
+    if(segment>=180) finish(true);
+    return;
+  }
+  if(state!=="run") return;
+  const speed=170+stage*5;
+  segment+=speed*dt; distance+=speed*dt;
+  if(height>0 || velocity>0){
+    velocity-=1230*dt; height+=velocity*dt;
+    if(height<=0){height=0;velocity=0;}
+  }
+  for(const crate of crates){
+    if(crate.spent || segment<crate.x-19) continue;
+    crate.spent=true;
+    if(height>=30) continue;
+    hp--; beep("hurt"); updateStats();
+    if(!hp){pendingLoss="หัวใจหมดเพราะชนลัง";finish(false);return;}
+    toast("ชนลัง · เสีย 1 หัวใจ");
+  }
+  if(segment>=gateAt) openDoor();
+  if(toastUntil<performance.now()) $("toast").hidden=true;
+}
+
+function fit(canvas,ctx){
+  const rect=canvas.getBoundingClientRect();
+  const density=Math.min(window.devicePixelRatio || 1,2);
+  const width=Math.round(rect.width*density), heightPx=Math.round(rect.height*density);
+  if(canvas.width!==width || canvas.height!==heightPx){canvas.width=width;canvas.height=heightPx;}
+  ctx.setTransform(density,0,0,density,0,0);
+  return {w:rect.width,h:rect.height};
+}
+function polygon(ctx,c,points){
+  ctx.beginPath();
+  points.forEach(([x,y],index)=>index ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
+  ctx.closePath();ctx.fillStyle=c;ctx.fill();
+}
+function drawDiagram(){
+  if(!current?.diagram || $("diagram").hidden) return;
+  const canvas=$("diagram"), ctx=canvas.getContext("2d"), {w,h}=fit(canvas,ctx);
+  const data=current.diagram;
+  const x0=w*.24,x1=w*.76,y0=h*.73,y1=h*.17;
+  const foot=data.type==="outside" ? w*.14 : data.type==="right" ? x0 : w*.43;
+  ctx.strokeStyle="#8ee7df";ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(foot,y1);ctx.lineTo(x1,y0);ctx.closePath();ctx.stroke();
+  ctx.strokeStyle="#efffa2";ctx.setLineDash([5,4]);ctx.beginPath();
+  if(data.type==="outside"){ctx.moveTo(x0,y0);ctx.lineTo(foot,y0);}
+  ctx.moveTo(foot,y0);ctx.lineTo(foot,y1);ctx.stroke();ctx.setLineDash([]);
+  ctx.beginPath();ctx.moveTo(foot,y0-10);ctx.lineTo(foot+10,y0-10);ctx.lineTo(foot+10,y0);ctx.stroke();
+  ctx.font="bold 14px Tahoma, sans-serif";ctx.fillStyle="#eff3fa";
+  if(data.type==="measure"){
+    ctx.fillText(data.base+" ซม.",w*.48,y0+21);
+    ctx.fillText(data.height+" ซม.",foot+8,(y0+y1)/2);
+    canvas.setAttribute("aria-label","รูปสามเหลี่ยมแสดงฐาน "+data.base+" เซนติเมตร สูงตั้งฉาก "+data.height+" เซนติเมตร");
+  } else {
+    ctx.fillText("A",foot-5,y1-6);ctx.fillText("B",x0-6,y0+19);ctx.fillText("C",x1-4,y0+19);
+    if(data.type!=="right") ctx.fillText("D",foot-5,y0+19);
+    canvas.setAttribute("aria-label", data.type==="right" ? "รูปสามเหลี่ยม ABC มีสัญลักษณ์มุมฉากที่ B" :
+      "รูปสามเหลี่ยม ABC มีเส้น AD และสัญลักษณ์มุมฉากที่ D" + (data.type==="outside" ? " ซึ่งอยู่บนส่วนต่อแนวฐานด้าน B" : " ซึ่งอยู่ระหว่าง B และ C"));
+  }
+}
+new ResizeObserver(drawDiagram).observe($("diagram"));
+
+// Canvas artwork and animation
+function circle(c,color,x,y,r){
+  c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();
+}
+function line(c,color,width,points){
+  c.strokeStyle=color;c.lineWidth=width;c.lineCap="round";c.lineJoin="round";
+  c.beginPath();points.forEach(([x,y],i)=>i ? c.lineTo(x,y) : c.moveTo(x,y));c.stroke();
+}
+function box(c,color,x,y,w,h,r=0){
+  c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=color;c.fill();
+}
+function runner(c,x,y,scale,phase,airborne){
+  c.save();c.translate(x,y);c.scale(scale,scale);
+  const stride=airborne ? 12 : Math.sin(phase)*13;
+  const bob=airborne ? -2 : -Math.abs(Math.sin(phase))*3;
+  line(c,"#36566e",8,[[0,-33],[10+stride*.2,-19],[stride+3,-5]]);
+  line(c,"#a3dae9",6,[[stride+2,-5],[stride+10,-5]]);
+  line(c,"#5272a6",9,[[1,-33],[-stride*.49,-20],[-stride,-5]]);
+  line(c,"#f4f6e1",6,[[-stride,-5],[-stride+9,-5]]);
+  c.translate(0,bob);
+  polygon(c,"#ffd17d",[[-11,-60],[-31,-61+Math.sin(phase)*4],[-35,-49],[-9,-53]]);
+  box(c,"#56cdc0",-15,-64,25,33,8);
+  box(c,"#286575",-15,-62,9,25,4);
+  line(c,"#78e9d7",8,[[0,-55],[-stride*.55,-43],[11-stride*.45,-47]]);
+  circle(c,"#f6b782",11-stride*.45,-47,4.5);
+  circle(c,"#f1b37c",4,-72,12);
+  box(c,"#272745",10,-75,3,5,1);
+  polygon(c,"#172c45",[[-9,-70],[-10,-79],[-1,-86],[14,-81],[17,-74],[2,-76],[-2,-67]]);
+  line(c,"#93fae0",2.7,[[-8,-78],[1,-80],[14,-77],[22,-77]]);
+  c.restore();
+}
+function sahur(c,x,y,scale,phase){
+  c.save();c.translate(x,y);c.scale(scale,scale);
+  const stride=Math.sin(phase)*9;
+  line(c,"#231d33",17,[[-11,-45],[-14+stride,-24],[-22+stride,-8]]);
+  line(c,"#332a40",17,[[13,-47],[20-stride,-24],[26-stride,-8]]);
+  box(c,"#2f253a",-36+stride,-12,23,10,4);box(c,"#463847",18-stride,-12,23,10,4);
+  c.translate(0,-Math.abs(stride)*.25);
+  line(c,"#352940",13,[[-20,-81],[-37,-64],[-38+stride,-50]]);
+  line(c,"#614047",13,[[24,-83],[42,-69],[44-stride,-60]]);
+  circle(c,"#a66d57",44-stride,-60,7);
+  polygon(c,"#3e2e44",[[-29,-83],[24,-86],[34,-47],[14,-38],[-32,-46]]);
+  polygon(c,"#ad6055",[[-25,-89],[-1,-78],[-39,-71],[-56,-76+stride*.45],[-43,-85]]);
+  const metal=c.createLinearGradient(-35,0,35,0);
+  metal.addColorStop(0,"#4f4858");metal.addColorStop(.52,"#92665c");metal.addColorStop(1,"#e1a16e");
+  c.beginPath();c.moveTo(-33,-83);c.quadraticCurveTo(-27,-90,-25,-120);
+  c.quadraticCurveTo(-21,-136,0,-137);c.quadraticCurveTo(20,-137,25,-121);
+  c.quadraticCurveTo(29,-96,38,-86);c.quadraticCurveTo(35,-78,5,-78);
+  c.quadraticCurveTo(-25,-77,-33,-83);c.fillStyle=metal;c.fill();
+  circle(c,"#bb8768",0,-139,6); box(c,"#261b2c",-24,-116,50,21,8);
+  c.shadowColor="#d9ff77";c.shadowBlur=12;
+  polygon(c,"#deff80",[[-17,-111],[-4,-108],[-2,-103],[-16,-103]]);
+  polygon(c,"#deff80",[[7,-108],[19,-112],[19,-103],[6,-103]]);
+  c.shadowBlur=0;line(c,"#ffd2a1",2,[[-27,-87],[2,-84],[32,-87]]);
+  c.restore();
+}
+function render(now){
+  const c=context,{w,h}=fit(world,c);
+  if(!w || !h) return;
+  const idle=state==="menu";
+  const scale=Math.max(.68,Math.min(1.32,w/745));
+  const ground=h*.79, hero=w*(idle ? .88 : .32);
+  const background=c.createLinearGradient(0,0,0,h);
+  background.addColorStop(0,"#15172e");background.addColorStop(.6,"#57394e");background.addColorStop(1,"#d48667");
+  c.fillStyle=background;c.fillRect(0,0,w,h);
+  const moonX=w*.78, moonY=h*.25, moonRadius=Math.min(w*.114,h*.16);
+  const halo=c.createRadialGradient(moonX,moonY,moonRadius*.60,moonX,moonY,moonRadius*2.3);
+  halo.addColorStop(0,"#ffc98491");halo.addColorStop(1,"#ffc98400");
+  circle(c,halo,moonX,moonY,moonRadius*2.3);
+  circle(c,"#ffcb92",moonX,moonY,moonRadius);
+  for(let i=0;i<37;i++){
+    const x=((i*137.37)%997)/997*w,y=((i*59.87)%191)/191*h*.50;
+    if(Math.hypot(x-moonX,y-moonY)>moonRadius) circle(c,i%5===0?"#eec7ae":"#a390a0",x,y,i%5===0?1.4:.7);
+  }
+  const scroll=idle ? 0 : distance*scale;
+  for(let layer=0;layer<3;layer++){
+    const size=(layer+1)*22+40, shift=scroll*(.17+layer*.16);
+    const first=Math.floor(shift/size)-1;
+    for(let i=first,x=i*size-shift;x<w+size;i++,x+=size){
+      const variation=Math.abs(Math.sin(i*78.23+layer*29.1));
+      const high=(35+variation*115)*(1-layer*.12)*scale;
+      const width=size*(.7+variation*.26), floor=ground+layer*7, top=floor-high;
+      box(c,["#4c3e59","#362e49","#242337"][layer],x,top,width,high+8);
+      if((i+layer)%3===0) polygon(c,["#4c3e59","#362e49","#242337"][layer],[[x-4,top+1],[x+width+4,top+1],[x+width*.5,top-(14+variation*17)*scale]]);
+      if(layer>0){
+        for(let j=0;j<3;j++){
+          if((i+j)%4===1) continue;
+          box(c,layer===1?"#8b5e66":"#a66e60",x+9+j*width*.26,top+16+(j%2)*6,3,8,1);
+        }
+      }
+    }
+  }
+  const road=c.createLinearGradient(0,ground,0,h);
+  road.addColorStop(0,"#282437");road.addColorStop(1,"#171a2b");
+  c.fillStyle=road;c.fillRect(0,ground,w,h-ground);
+  box(c,"#a66e62",0,ground,w,2);
+  for(let row=0;row<3;row++){
+    const step=(54+row*43)*scale;
+    const offset=(scroll*(.68+row*.13))%step;
+    for(let x=-offset;x<w;x+=step){
+      line(c,"#514052",1,[[x-12,ground+13+row*22],[x+step*.39,ground+13+row*22]]);
+    }
+  }
+  const phase=idle ? 1.35 : distance*.075;
+  if(idle){
+    sahur(c,w*.72,ground,scale*1.51,phase);
+    runner(c,w*.88,ground,scale*1.08,phase+1.1,false);
+    return;
+  }
+  const gateX=hero+(gateAt-segment)*scale, escape=door===5;
+  if(!escape && gateX<w+80){
+    c.save();c.translate(gateX,ground);c.scale(scale,scale);
+    c.shadowColor="#a4ffe6";c.shadowBlur=18;
+    line(c,"#83dec9",4,[[-26,0],[-26,-78],[0,-108],[26,-78],[26,0]]);
+    c.shadowBlur=0;polygon(c,"#aaffd637",[[-25,-1],[-25,-77],[0,-107],[25,-77],[25,-1]]);
+    polygon(c,"#dcff9b",[[-10,-56],[0,-75],[10,-56]]);
+    c.restore();
+  }
+  if(!escape) for(const crate of crates){
+    const x=hero+(crate.x-segment)*scale;
+    if(x<-35 || x>w+35) continue;
+    c.save();c.translate(x,ground);c.scale(scale,scale);
+    box(c,"#774b42",-17,-31,34,31,3);
+    box(c,"#bb784e",-14,-29,28,24,2);
+    line(c,"#593b37",3,[[-11,-25],[11,-8]]);
+    line(c,"#593b37",3,[[11,-25],[-11,-8]]);
+    c.restore();
+  }
+  if(escape){
+    const exitX=hero+(170-segment)*scale;
+    line(c,"#baf7e1",2,[[exitX,ground],[exitX,ground-97*scale]]);
+    polygon(c,"#d6ff80",[[exitX,ground-96*scale],[exitX+29*scale,ground-87*scale],[exitX,ground-78*scale]]);
+  }
+  const gap=(54+hp*38)*scale;
+  sahur(c,Math.max(-15,hero-gap)-(escape ? segment*.4*scale : 0),ground,.9*scale,phase*.85);
+  runner(c,hero,ground-height*scale,scale,phase,height>0);
+}
+function animate(now){
+  const dt=Math.min(.06,(now-lastFrame)/1000);
+  lastFrame=now;simulate(dt);render(now);requestAnimationFrame(animate);
+}
+show("menu");
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>
